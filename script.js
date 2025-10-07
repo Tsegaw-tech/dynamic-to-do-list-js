@@ -10,39 +10,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to add a new task
     function addTask() {
-        const taskText = taskInput.value.trim();
+    const taskText = taskInput.value.trim();
 
-        // Check if input is empty
-        if (taskText === "") {
-            alert("Please enter a task!");
-            return;
-        }
-
-        // Create <li> element
-        const li = document.createElement('li');
-        li.textContent = taskText;
-
-        // Create remove button
-        const removeBtn = document.createElement('button');
-        removeBtn.textContent = 'Remove';
-        removeBtn.className = 'remove-btn';
-
-        // Remove task on button click
-        removeBtn.onclick = () => {
-            taskList.removeChild(li);
-            removeTaskFromStorage(taskText);
-        };
-
-        // Append button and list item
-        li.appendChild(removeBtn);
-        taskList.appendChild(li);
-
-        // Save to localStorage
-        saveTaskToStorage(taskText);
-
-        // Clear input
-        taskInput.value = '';
+    if (taskText === "") {
+        alert("Please enter a task");
+        return;
     }
+
+    // Create list item
+    const li = document.createElement("li");
+    li.textContent = taskText;
+
+    // Create remove button
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.classList.add("remove-btn"); // ✅ Adds the class properly
+
+    // Add remove functionality
+    removeButton.onclick = function () {
+        taskList.removeChild(li);
+    };
+
+    // Append button to list item
+    li.appendChild(removeButton);
+    taskList.appendChild(li);
+
+    // Clear input
+    taskInput.value = "";
+}
+
 
     // Add event listener for button click
     addButton.addEventListener('click', addTask);
